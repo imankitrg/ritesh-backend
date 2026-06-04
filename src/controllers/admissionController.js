@@ -11,7 +11,11 @@ const createAdmission = async (req, res) => {
         const admission = await Admission.create(req.body);
 
         // Send Email
-        await sendAdmissionNotification(admission);
+        try {
+            await sendAdmissionNotification(admission);
+        } catch (err) {
+            console.error("Email failed:", err.message);
+        }
 
         // Save to Google Sheet
         await addAdmissionToSheet(req.body);

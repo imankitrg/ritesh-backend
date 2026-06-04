@@ -18,7 +18,11 @@ const createDemoRequest = async (req, res) => {
         });
 
         // Send Email
-        await sendDemoRequestNotification(demo);
+        try {
+            await sendDemoRequestNotification(demo);
+        } catch (err) {
+            console.error("Email failed:", err.message);
+        }
 
         // Save to Google Sheet
         await addDemoToSheet(req.body);
